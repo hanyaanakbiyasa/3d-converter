@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d14">
+<title>3D Script Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">3D</span><div><strong>Script Converter</strong><small>Code to media and 3D formats</small></div></div>
+  <div class="actions">
+    <button id="runButton" class="primary"><i data-lucide="play"></i> Render</button>
+    <button id="exportButton"><i data-lucide="download"></i> Export</button>
+  </div>
+</header>
+<main>
+  <section class="workspace">
+    <div class="editor-panel">
+      <div class="panel-heading"><div><span class="eyebrow">SOURCE CODE</span><h1>Code Editor</h1></div><button id="loadExample" class="quiet">Load example</button></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="html">HTML</button>
+        <button class="tab" data-tab="css">CSS</button>
+        <button class="tab" data-tab="js">JavaScript</button>
+      </div>
+      <div class="editors">
+        <textarea id="htmlEditor" spellcheck="false" aria-label="HTML editor"></textarea>
+        <textarea id="cssEditor" spellcheck="false" aria-label="CSS editor" hidden></textarea>
+        <textarea id="jsEditor" spellcheck="false" aria-label="JavaScript editor" hidden></textarea>
+      </div>
+      <div class="editor-footer"><span id="editorStatus">Ready</span><span>HTML · CSS · JS · Three.js</span></div>
+    </div>
+    <div class="preview-panel">
+      <div class="panel-heading"><div><span class="eyebrow">LIVE OUTPUT</span><h1>Preview</h1></div><span class="status"><span></span> Sandbox</span></div>
+      <div class="preview-wrap">
+        <iframe id="preview" title="Live preview" sandbox="allow-scripts allow-same-origin"></iframe>
+        <div id="emptyState" class="empty-state"><div class="cube-icon"><i data-lucide="box"></i></div><strong>Preview belum dijalankan</strong><span>Tekan Render untuk menjalankan kode.</span></div>
+      </div>
+      <div class="preview-footer"><span id="previewStatus">Menunggu kode</span><span>Browser rendering</span></div>
+    </div>
+  </section>
+
+  <section class="export-section">
+    <div class="section-heading"><div><span class="eyebrow">EXPORT CENTER</span><h2>Export hasil project</h2></div><span class="section-note">Pilih format output</span></div>
+    <div class="export-grid">
+      <article class="export-card">
+        <div class="export-icon"><i data-lucide="box"></i></div><div class="export-copy"><strong>3D Model</strong><p>OBJ + MTL, FBX, GLB, STL</p></div>
+        <select id="modelFormat" aria-label="Format model"><option value="obj">OBJ + MTL (ZIP)</option><option value="fbx">FBX</option><option value="glb">GLB</option><option value="stl">STL</option></select>
+        <button id="modelExport" class="export-action">Export model <i data-lucide="arrow-up-right"></i></button>
+      </article>
+      <article class="export-card">
+        <div class="export-icon"><i data-lucide="image"></i></div><div class="export-copy"><strong>Image</strong><p>Screenshot hasil HTML / CSS</p></div>
+        <select id="imageFormat" aria-label="Format gambar"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select>
+        <button id="imageExport" class="export-action">Export image <i data-lucide="arrow-up-right"></i></button>
+      </article>
+      <article class="export-card">
+        <div class="export-icon"><i data-lucide="video"></i></div><div class="export-copy"><strong>Video</strong><p>Rekam preview menjadi WebM</p></div>
+        <div class="video-settings"><label>Durasi<select id="videoDuration"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="15">15 detik</option><option value="30">30 detik</option></select></label><label>FPS<select id="videoFps"><option value="15">15</option><option value="24" selected>24</option><option value="30">30</option></select></label></div>
+        <button id="videoExport" class="export-action">Record video <i data-lucide="circle-dot"></i></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <article class="info-card"><i data-lucide="code-2"></i><div><strong>Multi-language editor</strong><p>Masukkan HTML, CSS, dan JavaScript untuk membuat tampilan atau scene 3D.</p></div></article>
+    <article class="info-card"><i data-lucide="layers-3"></i><div><strong>3D export</strong><p>Konversi geometri scene Three.js ke format model yang didukung.</p></div></article>
+    <article class="info-card"><i data-lucide="clapperboard"></i><div><strong>Capture media</strong><p>Simpan preview sebagai gambar atau rekaman video WebM.</p></div></article>
+  </section>
+  <section class="notice"><i data-lucide="info"></i><p>Untuk export model 3D, kode JavaScript harus membuat scene Three.js dan menetapkan <code>window.exportScene = scene</code>. HTML/CSS biasa dapat diekspor sebagai gambar atau video, tetapi bukan otomatis menjadi mesh 3D. Video direkam di browser dan format yang tersedia bergantung pada dukungan browser.</p></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
